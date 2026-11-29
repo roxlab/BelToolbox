@@ -1,3 +1,7 @@
+# Bel Toolbox 1.0.6-dev
+
+- Add an optional Mage trade helper: bag counts and one-click food/water stacks in empty trade slots. Conjuring and rank selection use the existing Mage Bar.
+
 # Bel Toolbox 1.0.5
 
 - Show class-colored player choice lists while hovering Need, Greed and Pass buttons when loot roll counts are enabled. Preserve native button tooltips and refresh lists as choices change.
