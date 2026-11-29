@@ -15,6 +15,7 @@ local conjuredItems = {
     [10139]=8078,[10140]=8079,[37420]=30703,[27090]=22018,
 }
 local pendingItemTooltip
+ns.MageConjuredItems=conjuredItems
 local requestedItems = {}
 local function AddConjuredLevel(button, spellID)
     local itemID = conjuredItems[spellID]

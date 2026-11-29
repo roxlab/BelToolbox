@@ -388,6 +388,10 @@ local registered = EUI.RegisterPlugin(addonName, {
                     y=y-h
                 end
                 Toggle("enabled", "Enable mage travel bar", true)
+                _,h=W:Toggle(parent,L("Mage trade helper"),y,
+                    function()return ns.GetMageSettings().tradeHelper==true end,
+                    function(v)ns.GetMageSettings().tradeHelper=v;ns.RefreshMageTrade()end,
+                    L("One-click food and water trading with bag counts. Conjure and select ranks on the Mage Bar."));y=y-h
                 _,h=W:Slider(parent,L("Button size"),y,18,64,1,ns.GetMageSize,
                     function(value)ns.GetMageSettings().size=value;ns.RefreshMageBar()end);y=y-h
                 _,h=W:Slider(parent,L("Button spacing"),y,0,16,1,ns.GetMageSpacing,
