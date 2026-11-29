@@ -1,4 +1,4 @@
-# Bel Toolbox 1.0.6-dev
+# Bel Toolbox 1.0.6
 
 - Style the Mage trade helper through EUI's public skinning API so its window, buttons and font follow the current EUI theme.
 - Add an optional Mage trade helper: bag counts and one-click food/water stacks in empty trade slots. Conjuring and rank selection use the existing Mage Bar.
