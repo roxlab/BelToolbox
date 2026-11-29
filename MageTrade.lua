@@ -2,6 +2,25 @@
 -- selection stay on the Mage Bar; this module never accepts a trade.
 local _,ns=...
 local panel,buttons,trading=nil,{},false
+local skin
+local function SkinPanel()
+    if not panel or not skin then return end
+    skin.Shell(panel)
+    skin.Font(panel.title,1,1,1)
+    for _,button in pairs(buttons)do
+        skin.Button(button)
+        if button.GetFontString then skin.Font(button:GetFontString())end
+        if skin.StateButtonLabel then skin.StateButtonLabel(button)end
+    end
+end
+-- EUI's public facade owns fonts, button states and live theme changes.
+-- Keep it for this lazily-created panel, including late skin registration.
+if EllesmereUI and EllesmereUI.RegisterSkin then
+    EllesmereUI.RegisterSkin("BelToolbox",function(api)
+        skin=api
+        SkinPanel()
+    end)
+end
 local _,class=UnitClass("player")
 local catalog={}
 for _,category in ipairs(ns.MageCategories)do
@@ -66,6 +85,7 @@ local function Build()
     panel:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Buttons\\WHITE8X8",edgeSize=1})
     panel:SetBackdropColor(.06,.07,.08,.95);panel:SetBackdropBorderColor(.4,.35,.3,1)
     local title=panel:CreateFontString(nil,"OVERLAY","GameFontNormal")
+    panel.title=title
     title:SetPoint("TOP",0,-8);title:SetText(ns.L("Mage trade helper"))
     for index,kind in ipairs({"water","food"})do
         local button=CreateFrame("Button",nil,panel,"UIPanelButtonTemplate")
@@ -85,6 +105,7 @@ local function Build()
         button:SetScript("OnLeave",function()GameTooltip:Hide()end)
         buttons[kind]=button
     end
+    SkinPanel()
 end
 function ns.RefreshMageTrade()
     if not Wanted()or not trading or not TradeFrame or not TradeFrame:IsShown()then if panel then panel:Hide()end;return end
