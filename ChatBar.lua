@@ -52,16 +52,13 @@ local definitions={
     {key="guild",label="Guild short",title="Guild",chat="/g ",right="/o ",color={.2,1,.2},tip="Right-click: officer chat."},
     {key="party",label="Party short",title="Party",chat="/p ",color={.3,.8,1}},
     {key="raid",label="Raid short",title="Raid",chat="/raid ",right="/rw ",color={1,.5,.1},raid=true,tip="Right-click: raid warning."},
+    {key="battleground",label="Battleground short",title="Battleground chat",chat="/i ",color={1,.5,0}},
     {key="general",label="General short",title="General channel",channel="General"},
     {key="trade",label="Trade short",title="Trade channel",channel="Trade"},
     {key="lfg",label="LookingForGroup short",title="LookingForGroup channel",channel="LookingForGroup",color={.1,1,.1}},
     {key="world",label="World short",title="World channel",channel="World",color={.1,1,.1}},
     {key="roll",label="Roll short",title="Roll 1-100",run=function()if RandomRoll then RandomRoll(1,100)end end,color={.8,.4,1}},
     {key="macro",label="Macros short",title="Macros",run=Macro,color={.4,.8,1}},
-    {key="combatlog",label="Log short",title="Combat logging",run=function()
-        if SlashCmdList.COMBATLOG then SlashCmdList.COMBATLOG("")
-        elseif LoggingCombat then local enabled=LoggingCombat();LoggingCombat(not enabled);Notice(enabled and "Combat logging disabled."or "Combat logging enabled.")end
-    end,color={.3,1,.4}},
     {key="journal",label="Journal short",title="Dungeon journal",run=function(_,right)Journal(right)end,tip="Left-click: DungeonsForever. Right-click: loot history.",color={.4,.8,1}},
     {key="goldLedger",label="Gold short",title="Gold ledger",run=GoldLedger,color={1,.85,.1}},
 }
@@ -92,7 +89,7 @@ local function Channel(key,right)
     else print(L("Bel Toolbox")..": "..L("You are not in %s. Right-click to join.",name))end
 end
 ns.FindChatChannel=FindChannel
-local chatTypes={say="SAY",yell="YELL",guild="GUILD",party="PARTY",raid="RAID"}
+local chatTypes={say="SAY",yell="YELL",guild="GUILD",party="PARTY",raid="RAID",battleground="INSTANCE_CHAT"}
 local function Color(data)
     local key=chatTypes[data.key]
     if data.channel then
@@ -215,4 +212,35 @@ events:SetScript("OnEvent",function()
     queued=true
     C_Timer.After(0,function()queued=nil;ns.RefreshChatBar()end)
 end)
+
+-- Read-only diagnostics: report routing, never message text or recipients.
+SLASH_BELCHATBARDEBUG1="/belchatbardebug"
+SlashCmdList.BELCHATBARDEBUG=function()
+    local function Safe(value)
+        if issecretvalue and issecretvalue(value)then return "<secret>"end
+        return tostring(value)
+    end
+    local frame=ChatFrame()
+    local edit=ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow()or(frame and frame.editBox)
+    local chatType=edit and(edit.GetChatType and edit:GetChatType()or edit.GetAttribute and edit:GetAttribute("chatType"))
+    local inside,instanceType
+    if IsInInstance then inside,instanceType=IsInInstance()end
+    local home,instance=LE_PARTY_CATEGORY_HOME or 1,LE_PARTY_CATEGORY_INSTANCE or 2
+    local prefix=L("Bel Toolbox")..": chat-bar debug "
+    print(prefix.."inside="..Safe(inside).." instanceType="..Safe(instanceType).." chatType="..Safe(chatType))
+    print(prefix.."homeGroup="..Safe(IsInGroup and IsInGroup(home)).." instanceGroup="..Safe(IsInGroup and IsInGroup(instance))
+        .." homeRaid="..Safe(IsInRaid and IsInRaid(home)).." instanceRaid="..Safe(IsInRaid and IsInRaid(instance)))
+    local hashes=_G.hash_ChatTypeInfoList or {}
+    for _,command in ipairs({"/I","/INSTANCE","/BG","/BATTLEGROUND"})do
+        print(prefix..command.."="..Safe(hashes[command]))
+    end
+    for _,kind in ipairs({"INSTANCE_CHAT","BATTLEGROUND"})do
+        local aliases={}
+        for index=1,5 do
+            local alias=_G["SLASH_"..kind..index]
+            if alias then aliases[#aliases+1]=Safe(alias)end
+        end
+        print(prefix..kind.." aliases="..table.concat(aliases,","))
+    end
+end
 
