@@ -1,3 +1,7 @@
+# Bel Toolbox 1.0.7-dev
+
+- Add a Battleground chat shortcut using the client's instance chat channel (/i), with configurable visibility and text/block colors.
+
 # Bel Toolbox 1.0.6
 
 - Style the Mage trade helper through EUI's public skinning API so its window, buttons and font follow the current EUI theme.

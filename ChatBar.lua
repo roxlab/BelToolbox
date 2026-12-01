@@ -52,6 +52,7 @@ local definitions={
     {key="guild",label="Guild short",title="Guild",chat="/g ",right="/o ",color={.2,1,.2},tip="Right-click: officer chat."},
     {key="party",label="Party short",title="Party",chat="/p ",color={.3,.8,1}},
     {key="raid",label="Raid short",title="Raid",chat="/raid ",right="/rw ",color={1,.5,.1},raid=true,tip="Right-click: raid warning."},
+    {key="battleground",label="Battleground short",title="Battleground chat",chat="/i ",color={1,.5,0}},
     {key="general",label="General short",title="General channel",channel="General"},
     {key="trade",label="Trade short",title="Trade channel",channel="Trade"},
     {key="lfg",label="LookingForGroup short",title="LookingForGroup channel",channel="LookingForGroup",color={.1,1,.1}},
@@ -92,7 +93,7 @@ local function Channel(key,right)
     else print(L("Bel Toolbox")..": "..L("You are not in %s. Right-click to join.",name))end
 end
 ns.FindChatChannel=FindChannel
-local chatTypes={say="SAY",yell="YELL",guild="GUILD",party="PARTY",raid="RAID"}
+local chatTypes={say="SAY",yell="YELL",guild="GUILD",party="PARTY",raid="RAID",battleground="INSTANCE_CHAT"}
 local function Color(data)
     local key=chatTypes[data.key]
     if data.channel then
