@@ -1,4 +1,4 @@
-# Bel Toolbox 1.0.7-dev
+# Bel Toolbox 1.0.7
 
 - Add a Battleground chat shortcut using the client's instance chat channel (/i), with configurable visibility and text/block colors. Replace the Combat Log shortcut with the Chinese label 战 for battleground chat.
 
