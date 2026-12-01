@@ -213,3 +213,34 @@ events:SetScript("OnEvent",function()
     C_Timer.After(0,function()queued=nil;ns.RefreshChatBar()end)
 end)
 
+-- Read-only diagnostics: report routing, never message text or recipients.
+SLASH_BELCHATBARDEBUG1="/belchatbardebug"
+SlashCmdList.BELCHATBARDEBUG=function()
+    local function Safe(value)
+        if issecretvalue and issecretvalue(value)then return "<secret>"end
+        return tostring(value)
+    end
+    local frame=ChatFrame()
+    local edit=ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow()or(frame and frame.editBox)
+    local chatType=edit and(edit.GetChatType and edit:GetChatType()or edit.GetAttribute and edit:GetAttribute("chatType"))
+    local inside,instanceType
+    if IsInInstance then inside,instanceType=IsInInstance()end
+    local home,instance=LE_PARTY_CATEGORY_HOME or 1,LE_PARTY_CATEGORY_INSTANCE or 2
+    local prefix=L("Bel Toolbox")..": chat-bar debug "
+    print(prefix.."inside="..Safe(inside).." instanceType="..Safe(instanceType).." chatType="..Safe(chatType))
+    print(prefix.."homeGroup="..Safe(IsInGroup and IsInGroup(home)).." instanceGroup="..Safe(IsInGroup and IsInGroup(instance))
+        .." homeRaid="..Safe(IsInRaid and IsInRaid(home)).." instanceRaid="..Safe(IsInRaid and IsInRaid(instance)))
+    local hashes=_G.hash_ChatTypeInfoList or {}
+    for _,command in ipairs({"/I","/INSTANCE","/BG","/BATTLEGROUND"})do
+        print(prefix..command.."="..Safe(hashes[command]))
+    end
+    for _,kind in ipairs({"INSTANCE_CHAT","BATTLEGROUND"})do
+        local aliases={}
+        for index=1,5 do
+            local alias=_G["SLASH_"..kind..index]
+            if alias then aliases[#aliases+1]=Safe(alias)end
+        end
+        print(prefix..kind.." aliases="..table.concat(aliases,","))
+    end
+end
+
