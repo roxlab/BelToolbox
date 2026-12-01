@@ -59,10 +59,6 @@ local definitions={
     {key="world",label="World short",title="World channel",channel="World",color={.1,1,.1}},
     {key="roll",label="Roll short",title="Roll 1-100",run=function()if RandomRoll then RandomRoll(1,100)end end,color={.8,.4,1}},
     {key="macro",label="Macros short",title="Macros",run=Macro,color={.4,.8,1}},
-    {key="combatlog",label="Log short",title="Combat logging",run=function()
-        if SlashCmdList.COMBATLOG then SlashCmdList.COMBATLOG("")
-        elseif LoggingCombat then local enabled=LoggingCombat();LoggingCombat(not enabled);Notice(enabled and "Combat logging disabled."or "Combat logging enabled.")end
-    end,color={.3,1,.4}},
     {key="journal",label="Journal short",title="Dungeon journal",run=function(_,right)Journal(right)end,tip="Left-click: DungeonsForever. Right-click: loot history.",color={.4,.8,1}},
     {key="goldLedger",label="Gold short",title="Gold ledger",run=GoldLedger,color={1,.85,.1}},
 }
